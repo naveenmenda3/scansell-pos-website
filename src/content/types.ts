@@ -12,6 +12,8 @@
  */
 
 export type FaqItem = {
+  /** Optional anchor id, e.g. for /faq#offer. */
+  id?: string;
   q: string;
   a: string;
 };

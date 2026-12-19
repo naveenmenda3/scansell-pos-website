@@ -21,10 +21,10 @@ export function PlayQr({ size = 132, className = "" }: { size?: number; classNam
       height={size}
       role="img"
       aria-label="QR code: scan with your phone to open ScanSell POS on Google Play"
-      className={`rounded-xl bg-white ${className}`}
+      className={`rounded-xl border-2 border-ink bg-white ${className}`}
       shapeRendering="crispEdges"
     >
-      <path d={d} fill="#0B1730" />
+      <path d={d} fill="#141414" />
     </svg>
   );
 }

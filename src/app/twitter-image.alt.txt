@@ -1,1 +1,1 @@
-ScanSell POS: free point of sale app for Android. Scan, sell, track stock and see your reports. Works offline.
+ScanSell POS: free POS app for Android with a built-in barcode scanner. Scan, sell, print receipts and track stock offline.

@@ -1,27 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CircleCheck,
-  Coffee,
-  Croissant,
-  Printer,
-  Shirt,
-  ShoppingBasket,
-  Store,
-  Tent,
-  Truck,
-  WifiOff,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { PlayBadge } from "@/components/play-badge";
-import { CheckList, Container, CtaBand, Eyebrow, FaqList, PhoneShot, SectionHeading, TrustChips } from "@/components/ui";
+import { Container, CtaBand, FaqList, PhoneShot, ReceiptSlip, SectionHeading, TrustChips } from "@/components/ui";
 import { siteConfig } from "@/config/site";
-import { guidePath, guides, industryPath, navLabels, solutionPath, solutions } from "@/content";
+import { countries, countryPath, guidePath, guides, industries, industryPath, navLabels, solutionPath, solutions } from "@/content";
 import { generalFaqs } from "@/content/faqs";
-import { featureGroups, featureList } from "@/content/features";
-import { ldGraph, pageMetadata, softwareApplicationLd, webPageLd } from "@/lib/seo";
+import { featureList } from "@/content/features";
+import { faqLd, ldGraph, pageMetadata, softwareApplicationLd, webPageLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: siteConfig.defaultTitle,
@@ -31,422 +18,315 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const industryCards = [
-  { slug: "retail-store-pos", icon: Store },
-  { slug: "cafe-pos", icon: Coffee },
-  { slug: "food-truck-pos", icon: Truck },
-  { slug: "market-stall-pos", icon: Tent },
-  { slug: "grocery-store-pos", icon: ShoppingBasket },
-  { slug: "kirana-store-billing", icon: Store },
-  { slug: "bakery-pos", icon: Croissant },
-  { slug: "boutique-pos", icon: Shirt },
-];
+const homeFaqs = generalFaqs.slice(0, 7);
 
 const gallery = [
-  { file: "dashboard", alt: "ScanSell POS home screen showing today's sales, orders and items sold" },
-  { file: "checkout", alt: "Checkout screen with quantities, discounts and a Complete sale button" },
-  { file: "scanning", alt: "Scanning a product barcode with the phone camera" },
-  { file: "inventory", alt: "Inventory list with stock levels and low-stock warnings" },
-  { file: "reports", alt: "Sales report with totals, profit and a chart" },
-  { file: "sales-history", alt: "Sales history with receipts and payment methods" },
+  { file: "home", alt: "ScanSell POS home screen with today's sales, orders and average sale" },
+  { file: "scan", alt: "Scanning a product barcode with the phone camera and building a cart" },
+  { file: "paid", alt: "Sale complete screen showing payment received and change" },
+  { file: "products", alt: "Product list with prices and stock levels" },
+  { file: "low-stock", alt: "Low-stock list showing products to reorder" },
   { file: "customers", alt: "Customer list with store credit balances" },
-  { file: "offline-backup", alt: "Encrypted backup screen, working offline" },
+  { file: "debts", alt: "Open and overdue customer debts" },
+  { file: "close-day", alt: "End-of-day cash count screen" },
 ];
 
-const homeFaqs = generalFaqs.slice(0, 6);
+const rows = [
+  {
+    tag: "01 BARCODE SCANNER",
+    title: "Scan with the camera. The cart builds itself.",
+    text: "Point the phone at a barcode and the item is in the cart. Keep scanning to ring up the whole basket, or connect a Bluetooth or USB barcode scanner. No barcode on the item? Quick Sale takes the price and moves on.",
+    points: ["Phone-camera barcode and QR scanner", "Bluetooth and USB scanners work too", "Quick Sale for loose items", "Park a sale and come back to it"],
+    img: "/screens/scan.webp",
+    alt: "ScanSell POS scanning a barcode and showing the cart with a Charge button",
+    bg: "bg-hi",
+    dark: false,
+  },
+  {
+    tag: "02 CHECKOUT",
+    title: "Take the money. The change is counted for you.",
+    text: "Cash, card, bank transfer, store credit or a split of several. ScanSell records how each sale was paid and works out the change, while card payments go through your own card terminal.",
+    points: ["Item and order discounts, tips", "Split payments and part-paid sales", "Sales tax, VAT or GST set for your country", "Print or share a receipt in one tap"],
+    img: "/screens/paid.webp",
+    alt: "ScanSell POS sale complete screen with the payment and change shown",
+    bg: "bg-ink",
+    dark: true,
+  },
+  {
+    tag: "03 STOCK",
+    title: "Know what is running low before it runs out.",
+    text: "Every sale takes items out of stock. Low-stock alerts show on the home screen, so the reorder list is never a surprise. Receive deliveries, run a stocktake and see every movement of an item.",
+    points: ["Live stock levels and low-stock alerts", "Photos, SKUs and several barcodes per product", "Receive stock and stocktake", "Full stock movement history"],
+    img: "/screens/low-stock.webp",
+    alt: "ScanSell POS low-stock screen listing products that need reordering",
+    bg: "bg-white",
+    dark: false,
+  },
+];
 
 export default function HomePage() {
-  const deepDive = featureGroups.filter((g) => ["checkout", "inventory", "reports"].includes(g.id));
-
   return (
     <>
       <JsonLd
         data={ldGraph(
-          softwareApplicationLd(featureList),
           webPageLd({ path: "/", title: siteConfig.defaultTitle, description: siteConfig.defaultDescription }),
+          softwareApplicationLd(featureList),
+          faqLd(homeFaqs),
         )}
       />
 
-      {/* ---------- Hero ---------- */}
-      <section className="hero-bg relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-        <Container className="relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pb-28 lg:pt-20">
+      {/* Hero */}
+      <section className="dots-yellow relative overflow-hidden border-b-2 border-ink bg-hi" aria-labelledby="home-title">
+        <Container className="grid items-center gap-12 pb-20 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:pb-24 lg:pt-16">
           <div>
-            <Eyebrow>Free POS app for Android</Eyebrow>
-            <h1
-              id="hero-title"
-              className="mt-6 text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-white text-balance sm:text-6xl lg:text-[4.25rem]"
-            >
-              Free POS &amp; inventory app <span className="text-gradient-sale">for small business.</span>
+            <span className="tag inline-flex items-center gap-2 rounded-md border-2 border-ink bg-ink px-2.5 py-1 text-hi">
+              <span className="size-2 rounded-full bg-hi" aria-hidden /> Android · Free to start · Works offline
+            </span>
+            <h1 id="home-title" className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight text-ink text-balance sm:text-6xl lg:text-[4.4rem]">
+              The <span className="mark-ink">free POS app</span> for small shops, with a barcode scanner built in.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-              ScanSell POS turns your Android phone into a complete point of sale. Scan barcodes, take payments, print
-              receipts and track stock, all offline, with no sign-up and no monthly fee.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">
+              Scan barcodes with your phone, take payments, print receipts, track stock and close the day. A free point of sale system for your cafe, stall, boutique or corner shop. No sign-up. No ads. No internet needed.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <PlayBadge placement="home_hero" size="lg" />
-              <Link
-                href="/features"
-                className="group inline-flex h-16 items-center gap-2 rounded-xl border border-white/15 px-6 font-semibold text-white transition hover:border-scan/60 hover:bg-white/5"
-              >
-                Explore features
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              <Link href="/features" className="btn btn-line group h-16 bg-white px-6">
+                See every feature <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </div>
             <div className="mt-8">
               <TrustChips />
             </div>
           </div>
-
-          <div className="relative mx-auto w-full max-w-[420px] lg:max-w-[440px]">
+          <div className="relative mx-auto w-full max-w-[330px]">
             <PhoneShot
-              src="/screenshots/phone-dashboard.webp"
-              alt="ScanSell POS app home screen: today's sales, orders, items sold and Scan to sell"
+              src="/screens/scan.webp"
+              alt="ScanSell POS scanning a barcode with the phone camera"
               preload
+              tilt={-3}
+              sizes="(min-width: 1024px) 330px, 75vw"
+              className="[&>div]:shadow-[10px_10px_0_var(--color-ink)]"
             />
-            {/* Floating detail cards (decorative). */}
-            <div
-              aria-hidden
-              className="absolute -right-4 top-[3%] hidden items-center gap-3 rounded-2xl border border-white/10 bg-navy-900/85 px-4 py-3 shadow-2xl shadow-black/40 backdrop-blur-xl sm:flex lg:-right-14"
-            >
-              <span className="grid size-9 place-items-center rounded-xl bg-scan/15 text-scan">
-                <CircleCheck className="size-5" />
-              </span>
-              <span>
-                <span className="block text-xs text-slate-400">Sale complete</span>
-                <span className="block font-bold text-white">$17.69 · Receipt printed</span>
-              </span>
-            </div>
-            <div
-              aria-hidden
-              className="absolute -left-4 bottom-[1%] hidden items-center gap-3 rounded-2xl border border-white/10 bg-navy-900/85 px-4 py-3 shadow-2xl shadow-black/40 backdrop-blur-xl sm:flex lg:-left-14"
-            >
-              <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-white">
-                <WifiOff className="size-5" />
-              </span>
-              <span>
-                <span className="block text-xs text-slate-400">No internet?</span>
-                <span className="block font-bold text-white">Keep selling</span>
-              </span>
-            </div>
+            <ReceiptSlip className="absolute -bottom-6 -right-10 hidden rotate-6 sm:block lg:-right-16" />
+            <span className="tag absolute -left-4 top-10 hidden -rotate-6 rounded-md border-2 border-ink bg-white px-3 py-2 shadow-[4px_4px_0_var(--color-ink)] sm:block">
+              Beep. Added.
+            </span>
           </div>
         </Container>
+      </section>
 
-        {/* Industry marquee */}
-        <div className="relative border-t border-white/[0.07] bg-navy-950/60 py-5">
-          <p className="sr-only">ScanSell POS is used as a point of sale by many kinds of small business:</p>
-          <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-            <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="flex shrink-0 gap-10" aria-hidden={copy === 1 ? true : undefined}>
-                  {[
-                    ["Retail stores", "/industries/retail-store-pos"],
-                    ["Cafés", "/industries/cafe-pos"],
-                    ["Food trucks", "/industries/food-truck-pos"],
-                    ["Market stalls", "/industries/market-stall-pos"],
-                    ["Grocery stores", "/industries/grocery-store-pos"],
-                    ["Kirana stores", "/industries/kirana-store-billing"],
-                    ["Bakeries", "/industries/bakery-pos"],
-                    ["Boutiques", "/industries/boutique-pos"],
-                    ["Pop-up shops", "/industries/market-stall-pos"],
-                    ["Gift shops", "/industries/boutique-pos"],
-                  ].map(([label, href]) => (
-                    <li key={label} className="flex items-center gap-10">
-                      <Link
-                        href={href}
-                        tabIndex={copy === 1 ? -1 : undefined}
-                        className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.18em] text-slate-400 transition-colors hover:text-scan"
-                      >
-                        {label}
-                      </Link>
-                      <span className="size-1 rounded-full bg-scan/50" />
-                    </li>
-                  ))}
-                </ul>
+      {/* Shop-type marquee */}
+      <section aria-label="Shop types" className="on-ink overflow-hidden border-b-2 border-ink bg-ink py-4 text-white">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
+          {[0, 1].map((k) => (
+            <ul key={k} className="flex gap-10" aria-hidden={k === 1}>
+              {industries.map((p) => (
+                <li key={p.slug}>
+                  <Link href={industryPath(p.slug)} tabIndex={k === 1 ? -1 : 0} className="tag text-white/85 transition-colors hover:text-hi">
+                    <span className="mr-10 text-hi" aria-hidden>
+                      ▮▯▮
+                    </span>
+                    {navLabels[industryPath(p.slug)]}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          ))}
         </div>
       </section>
 
-      {/* ---------- Feature bento ---------- */}
-      <section className="bg-paper py-24 sm:py-28" aria-labelledby="features-title">
-        <Container>
-          <SectionHeading
-            id="features-title"
-            eyebrow="Everything in one app"
-            title="A complete point of sale system, without the hardware bill"
-            intro="Checkout, inventory, receipts, customers and reports. Everything a small shop needs to sell, in one free app on the phone you already own."
-          />
-          <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featureGroups.map((g, i) => (
-              <li key={g.id} className={[0, 4, 6, 7].includes(i) ? "lg:col-span-2" : ""}>
-                <Link
-                  href={`/features#${g.id}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-ledger/25 hover:shadow-xl hover:shadow-ledger/5"
-                >
-                  <span className="absolute -right-10 -top-10 size-32 rounded-full bg-mint/60 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" aria-hidden />
-                  <span className="relative grid size-12 place-items-center rounded-2xl bg-linear-to-br from-ledger to-navy-800 text-white shadow-lg shadow-ledger/25">
-                    <g.icon className="size-6" aria-hidden />
-                  </span>
-                  <h3 className="relative mt-6 text-lg font-bold text-ink">{g.title}</h3>
-                  <p className="relative mt-2 leading-relaxed text-slate-600">{g.summary}</p>
-                  <span className="relative mt-auto flex items-center gap-1 pt-6 text-sm font-semibold text-ledger">
-                    Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      {/* Feature rows */}
+      {rows.map((r, i) => (
+        <section key={r.tag} className={`${r.bg} ${r.dark ? "on-ink dots-ink text-white" : "text-ink"} border-b-2 border-ink py-20 sm:py-28`}>
+          <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+            <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+              <span className={`tag inline-block rounded-md border-2 px-2.5 py-1 ${r.dark ? "border-hi bg-hi text-ink" : "border-ink bg-ink text-hi"}`}>{r.tag}</span>
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl">{r.title}</h2>
+              <p className={`mt-5 text-lg leading-relaxed ${r.dark ? "text-white/75" : "text-ink/80"}`}>{r.text}</p>
+              <ul className="mt-7 space-y-3">
+                {r.points.map((pt) => (
+                  <li key={pt} className="flex gap-3 font-semibold">
+                    <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${r.dark ? "bg-hi text-ink" : "bg-ink text-hi"}`}>
+                      <Check className="size-3.5" strokeWidth={3.5} aria-hidden />
+                    </span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <PhoneShot
+              src={r.img}
+              alt={r.alt}
+              tilt={i % 2 === 0 ? 2 : -2}
+              className={`mx-auto w-full max-w-[300px] ${i % 2 === 1 ? "lg:order-1" : ""} ${r.bg === "bg-hi" ? "[&>div]:shadow-[10px_10px_0_var(--color-ink)]" : ""}`}
+              sizes="(min-width: 1024px) 300px, 70vw"
+            />
+          </Container>
+        </section>
+      ))}
 
-      {/* ---------- Deep dive (dark) ---------- */}
-      <section className="hero-bg relative overflow-hidden py-24 sm:py-32" aria-labelledby="deep-title">
-        <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-        <Container className="relative">
-          <SectionHeading
-            id="deep-title"
-            tone="dark"
-            eyebrow="Built for the counter"
-            title={
-              <>
-                Sell faster. <span className="text-gradient-sale">Serve better.</span>
-              </>
-            }
-            intro="Designed with shop owners for the moments that matter: the lunchtime rush, the delivery that just arrived and the cash count at closing time."
-          />
-
-          <dl className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
-            {[
-              ["$0", "subscription fees"],
-              ["100%", "offline selling"],
-              ["7", "app languages"],
-              ["9", "countries set up"],
-            ].map(([value, label]) => (
-              <div key={label} className="bg-navy-950/80 px-6 py-7 text-center">
-                <dt className="sr-only">{label}</dt>
-                <dd>
-                  <span className="text-gradient-scan block text-4xl font-extrabold tracking-tight">{value}</span>
-                  <span className="mt-1 block text-sm text-slate-400">{label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-24 space-y-28">
-            {deepDive.map((g, i) => (
-              <div key={g.id} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                  <span className="grid size-12 place-items-center rounded-2xl bg-scan/10 text-scan ring-1 ring-scan/30">
-                    <g.icon className="size-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{g.title}</h3>
-                  <p className="mt-4 text-lg text-slate-300">{g.summary}</p>
-                  <div className="mt-8">
-                    <CheckList items={g.items} tone="dark" />
-                  </div>
-                </div>
-                <PhoneShot src={g.image} alt={g.imageAlt} className={`mx-auto w-full max-w-[400px] ${i % 2 === 1 ? "lg:order-1" : ""}`} />
-              </div>
-            ))}
+      {/* Receipt */}
+      <section className="dots-yellow border-b-2 border-ink bg-hi py-20 sm:py-28" aria-labelledby="receipt-title">
+        <Container className="grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div className="mx-auto w-full max-w-[300px] rotate-[-3deg]">
+            <div className="slip border-x-2 border-t-2 border-ink p-3 pb-8 shadow-[8px_8px_0_var(--color-ink)]">
+              <Image
+                src="/screens/receipt-print.webp"
+                alt="A real 80 mm thermal receipt printed by ScanSell POS"
+                width={576}
+                height={704}
+                sizes="300px"
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
+          <div>
+            <span className="tag inline-block rounded-md border-2 border-ink bg-ink px-2.5 py-1 text-hi">04 RECEIPTS</span>
+            <h2 id="receipt-title" className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl">
+              Print it on a <span className="mark-ink">58 or 80 mm</span> Bluetooth printer. Or send a PDF.
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/85">
+              Pair any ESC/POS thermal receipt printer from your phone&apos;s Bluetooth settings, or share the receipt by email, WhatsApp or any messaging app. Your tax number goes on every receipt.
+            </p>
+            <Link href="/receipt-printer-app" className="btn btn-ink mt-8">
+              Receipt printing, explained <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </Container>
       </section>
 
-      {/* ---------- How it works ---------- */}
-      <section className="bg-white py-24 sm:py-28" aria-labelledby="how-title">
-        <Container>
-          <SectionHeading
-            id="how-title"
-            eyebrow="How it works"
-            title="From download to first sale in minutes"
-            intro="No hardware to buy, no account to create, no setup call to book."
-          />
-          <ol className="mt-16 grid gap-6 lg:grid-cols-3">
-            {[
-              {
-                title: "Download ScanSell POS",
-                text: "Install the free app from Google Play on any Android phone or tablet.",
-              },
-              {
-                title: "Set up your shop",
-                text: "Pick your country and ScanSell sets the currency, tax system and payment methods. Add products by scanning, typing or importing a CSV or Google Sheet.",
-              },
-              {
-                title: "Start selling",
-                text: "Scan or tap items, take payment, print or share the receipt. Stock and reports update with every sale.",
-              },
-            ].map((s, i) => (
-              <li key={s.title} className="relative rounded-3xl border border-slate-200 bg-paper p-8">
-                <span className="text-gradient-sale text-6xl font-extrabold leading-none">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-xl font-bold text-ink">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-600">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      {/* ---------- Screenshot gallery ---------- */}
-      <section className="overflow-hidden bg-paper py-24 sm:py-28" aria-labelledby="gallery-title">
+      {/* Gallery */}
+      <section className="overflow-hidden border-b-2 border-ink bg-panel py-20 sm:py-24" aria-labelledby="gallery-title">
         <Container>
           <SectionHeading
             id="gallery-title"
             eyebrow="Inside the app"
-            title="See ScanSell POS in action"
-            intro="Real screens from the Android app: checkout, scanning, stock, reports, customers and backups."
+            title={
+              <>
+                Real screens. <span className="mark">No mock-ups.</span>
+              </>
+            }
+            intro="Customers, debts, low stock, closing the day. Everything a counter needs, in an app that opens fast."
           />
         </Container>
-        <ul className="mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] [scrollbar-width:thin]">
-          {gallery.map((g) => (
-            <li key={g.file} className="w-[230px] shrink-0 snap-center sm:w-[260px]">
-              <Image
-                src={`/screenshots/${g.file}.webp`}
+        <ul className="mt-14 flex snap-x gap-6 overflow-x-auto px-4 pb-8 sm:px-6 lg:justify-center lg:px-8">
+          {gallery.map((g, i) => (
+            <li key={g.file} className="w-[200px] shrink-0 snap-center sm:w-[220px]">
+              <PhoneShot
+                src={`/screens/${g.file}.webp`}
                 alt={g.alt}
-                width={720}
-                height={1280}
-                sizes="260px"
-                className="h-auto w-full rounded-[1.75rem] shadow-xl shadow-navy-900/20 ring-1 ring-black/5"
+                tilt={i % 2 === 0 ? -1.5 : 1.5}
+                sizes="220px"
+                className="[&>div]:shadow-[6px_6px_0_var(--color-hi)]"
               />
             </li>
           ))}
         </ul>
       </section>
 
-      {/* ---------- No catch ---------- */}
-      <section className="bg-white py-24 sm:py-28" aria-labelledby="free-title">
-        <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading
-              id="free-title"
-              align="left"
-              eyebrow="Free POS software"
-              title="A free POS app with no catch"
-              intro="Most point of sale systems ask for a monthly fee, an account, special hardware and a steady internet connection. ScanSell POS asks for none of them."
-            />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/offline-pos" className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ledger hover:text-ledger">
-                Offline POS →
-              </Link>
-              <Link href="/pos-app-for-android" className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ledger hover:text-ledger">
-                POS app for Android →
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200 bg-paper p-7">
-              <h3 className="font-bold text-ink">You don’t need</h3>
-              <ul className="mt-5 space-y-3">
-                {["A monthly subscription", "An account or sign-up", "Internet at the counter", "A special POS terminal", "Ads in your till"].map((t) => (
-                  <li key={t} className="flex gap-3 text-slate-600">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-rose-100 text-rose-600">
-                      <X className="size-3.5" strokeWidth={3} aria-hidden />
-                    </span>
-                    {t}
+      {/* Honest limits */}
+      <section className="bg-white py-20 sm:py-28" aria-labelledby="catch-title">
+        <Container>
+          <SectionHeading
+            id="catch-title"
+            eyebrow="The honest bit"
+            title={
+              <>
+                What is free, what is Pro, and what it <span className="mark">doesn&apos;t do</span>
+              </>
+            }
+          />
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            <div className="rounded-3xl border-2 border-ink bg-hi p-8 shadow-[6px_6px_0_var(--color-ink)]">
+              <p className="tag">Free, no time limit</p>
+              <ul className="mt-5 space-y-3 font-semibold">
+                {["Scan, sell and take payments", "Stock levels and low-stock alerts", "Customers and store credit", "Receipts, printing and PDF sharing", "Works offline, no ads"].map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <Check className="mt-1 size-4 shrink-0" strokeWidth={3.5} aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 text-sm text-ink/75">Free plan limits: 100 products, 20 photos, 1 parked sale.</p>
             </div>
-            <div className="rounded-3xl border border-ledger/20 bg-mint/40 p-7">
-              <h3 className="font-bold text-ink">You get</h3>
-              <div className="mt-5">
-                <CheckList
-                  items={[
-                    "Every feature, free",
-                    "Your data on your device",
-                    "Encrypted backups you keep",
-                    "Bluetooth receipt printing",
-                    "Tax-ready receipts and reports",
-                  ]}
-                />
-              </div>
+            <div className="on-ink rounded-3xl border-2 border-ink bg-ink p-8 text-white shadow-[6px_6px_0_var(--color-hi)]">
+              <p className="tag text-hi">Optional ScanSell Pro</p>
+              <ul className="mt-5 space-y-3 font-semibold">
+                {["Full reports, profit and exports", "End-of-day closing and Z reports", "Product import from CSV or Google Sheets", "Encrypted backups you keep", "Barcode labels, price tags and receipt branding"].map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <Check className="mt-1 size-4 shrink-0 text-hi" strokeWidth={3.5} aria-hidden /> {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-white/65">Bought in the app. Price is shown by Google Play for your country.</p>
             </div>
-            <div className="flex items-center gap-4 rounded-3xl bg-navy-900 p-6 text-white sm:col-span-2">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-scan/15 text-scan">
-                <Printer className="size-6" aria-hidden />
-              </span>
-              <p className="text-sm leading-relaxed text-slate-300">
-                <strong className="text-white">Already have a receipt printer?</strong> ScanSell prints to 58 mm and 80 mm
-                Bluetooth ESC/POS thermal printers. No printer? Share receipts as a PDF instead.{" "}
-                <Link href="/receipt-printer-app" className="font-semibold text-scan hover:underline">
-                  Printer guide
-                </Link>
-              </p>
+            <div className="rounded-3xl border-2 border-ink bg-white p-8 shadow-[6px_6px_0_var(--color-ink)]">
+              <p className="tag text-ink/60">Not built (yet)</p>
+              <ul className="mt-5 space-y-3 font-semibold text-ink-3">
+                {["Card processing (use your own terminal)", "Syncing several phones or tills", "iPhone or web versions", "Certified fiscal registers (TSE, NF525)"].map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <X className="mt-1 size-4 shrink-0" strokeWidth={3.5} aria-hidden /> {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-muted">We would rather you know before you download.</p>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ---------- Industries + solutions hub ---------- */}
-      <section className="bg-paper py-24 sm:py-28" aria-labelledby="industries-title">
+      {/* Find your page */}
+      <section className="border-y-2 border-ink bg-panel py-20 sm:py-24" aria-labelledby="find-title">
         <Container>
           <SectionHeading
-            id="industries-title"
-            eyebrow="For every kind of shop"
-            title="The right POS system for your business"
-            intro="Whether you sell coffee, groceries, clothes or cupcakes, ScanSell adapts to how you trade."
+            id="find-title"
+            eyebrow="Find your setup"
+            title={
+              <>
+                A free POS for <span className="mark">your kind of shop</span> and your country
+              </>
+            }
           />
-          <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {industryCards.map(({ slug, icon: Icon }) => (
-              <li key={slug}>
-                <Link
-                  href={industryPath(slug)}
-                  className="group flex h-full flex-col items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-ledger/30 hover:shadow-lg sm:p-6"
-                >
-                  <span className="grid size-11 place-items-center rounded-xl bg-mint text-ledger transition group-hover:bg-ledger group-hover:text-white">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="font-semibold text-ink">{navLabels[industryPath(slug)]}</span>
+          <div className="mt-14 grid gap-10 lg:grid-cols-3">
+            {[
+              { title: "Shop types", links: industries.map((p) => ({ href: industryPath(p.slug), label: navLabels[industryPath(p.slug)] ?? p.title })), all: "/industries" },
+              { title: "Countries", links: countries.map((p) => ({ href: countryPath(p.slug), label: navLabels[countryPath(p.slug)] ?? p.title })), all: "/countries" },
+              { title: "Solutions", links: solutions.map((p) => ({ href: solutionPath(p.slug), label: navLabels[solutionPath(p.slug)] ?? p.title })), all: "/features" },
+            ].map((col) => (
+              <div key={col.title}>
+                <h3 className="tag text-ink/60">{col.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="inline-block rounded-full border-2 border-ink bg-white px-3.5 py-1.5 text-sm font-bold transition hover:bg-hi">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={col.all} className="tag mt-5 inline-flex items-center gap-1 text-ink">
+                  See all <ArrowRight className="size-3.5" aria-hidden />
                 </Link>
-              </li>
+              </div>
             ))}
-          </ul>
-          <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-500">Popular solutions</h3>
-            <ul className="mt-5 flex flex-wrap gap-3">
-              {solutions.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={solutionPath(p.slug)}
-                    className="inline-block rounded-full border border-slate-200 bg-paper px-4 py-2 text-sm font-medium text-ink transition hover:border-ledger hover:bg-mint/50 hover:text-ledger"
-                  >
-                    {navLabels[solutionPath(p.slug)] ?? p.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </Container>
       </section>
 
-      {/* ---------- Guides ---------- */}
-      <section className="bg-white py-24 sm:py-28" aria-labelledby="guides-title">
+      {/* Guides */}
+      <section className="bg-white py-20 sm:py-24" aria-labelledby="guides-title">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              id="guides-title"
-              align="left"
-              eyebrow="Guides"
-              title="Learn to run a smarter shop"
-              intro="Practical how-tos on choosing a POS system, managing stock and printing receipts."
-            />
-            <Link href="/guides" className="group inline-flex items-center gap-1 font-semibold text-ledger">
-              All guides <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </Link>
-          </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {guides.slice(0, 3).map((g) => (
+          <SectionHeading id="guides-title" eyebrow="Guides" title={<>Practical reading for <span className="mark">shop owners</span></>} />
+          <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {guides.slice(0, 6).map((g) => (
               <li key={g.slug}>
                 <Link
                   href={guidePath(g.slug)}
-                  className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-paper p-7 transition hover:-translate-y-1 hover:border-ledger/30 hover:bg-white hover:shadow-xl"
+                  className="group flex h-full flex-col rounded-2xl border-2 border-ink bg-white p-6 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-wash hover:shadow-[5px_5px_0_var(--color-ink)]"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-widest text-ledger">{g.readingMinutes} min read</span>
-                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink group-hover:text-ledger">{g.title}</h3>
-                  <p className="mt-3 line-clamp-3 leading-relaxed text-slate-600">{g.excerpt}</p>
-                  <span className="mt-auto flex items-center gap-1 pt-6 text-sm font-semibold text-ledger">
-                    Read guide <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <span className="tag text-ink/60">{g.readingMinutes} min read</span>
+                  <span className="mt-3 text-lg font-extrabold leading-snug">{g.h1}</span>
+                  <span className="tag mt-auto flex items-center gap-1 pt-5">
+                    Read <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
                   </span>
                 </Link>
               </li>
@@ -455,19 +335,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ---------- FAQ ---------- */}
-      <section className="bg-paper py-24 sm:py-28" aria-labelledby="faq-title">
+      {/* FAQ */}
+      <section className="border-t-2 border-ink bg-panel py-20 sm:py-24" aria-labelledby="faq-title">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <SectionHeading
-              id="faq-title"
-              align="left"
-              eyebrow="FAQ"
-              title="Questions about ScanSell POS"
-              intro="Everything you need to know before you download."
-            />
-            <Link href="/faq" className="group mt-8 inline-flex items-center gap-1 font-semibold text-ledger">
-              See all questions <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            <SectionHeading id="faq-title" align="left" eyebrow="FAQ" title="Questions shop owners ask" />
+            <Link href="/faq" className="btn btn-line mt-8 bg-white">
+              All questions <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <FaqList faqs={homeFaqs} />

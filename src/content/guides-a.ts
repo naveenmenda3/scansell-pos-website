@@ -143,7 +143,7 @@ export const guidesA: Guide[] = [
           "Sell from one phone or tablet at a time: a shop counter, stall, van or café.",
           "Want camera or Bluetooth barcode scanning, real stock tracking and receipts on a 58 mm or 80 mm Bluetooth printer.",
           "Need sales tax, VAT or GST handled properly, with tax-inclusive or tax-exclusive prices.",
-          "Want no subscription, no ads and no sign-up, with your data kept on your own device.",
+          "Want a free plan with no time limit, no ads and no sign-up, with your data kept on your own device.",
         ],
       },
       { type: "p", text: "Look elsewhere if you need:" },
@@ -180,13 +180,13 @@ export const guidesA: Guide[] = [
       { type: "h2", text: "Summary" },
       {
         type: "p",
-        text: "Choose a POS system by matching it to how you sell, not by the longest feature list. Check that it works offline, fits your hardware, handles your tax and stock properly, lets you keep and export your data, and costs what you expect over a full year. If you sell from one device and don’t need multi-till sync or built-in card processing, a free Android POS app like ScanSell covers the essentials without a monthly bill.",
+        text: "Choose a POS system by matching it to how you sell, not by the longest feature list. Check that it works offline, fits your hardware, handles your tax and stock properly, lets you keep and export your data, and costs what you expect over a full year. If you sell from one device and don’t need multi-till sync or built-in card processing, a free Android POS app like ScanSell covers the essentials on its free plan, with optional Pro for reports, backups and imports.",
       },
     ],
     faqs: [
       {
         q: "What is the best free POS app for a small business?",
-        a: "The best one is the one that fits how you sell. For a single counter, look for offline selling, barcode scanning, proper tax handling, stock tracking, receipt printing and CSV export. ScanSell covers these on Android with no subscription or ads. It is not the right choice if you need several tills syncing or built-in card processing.",
+        a: "The best one is the one that fits how you sell. For a single counter, look for offline selling, barcode scanning, proper tax handling, stock tracking, receipt printing and CSV export. ScanSell covers these on Android, free to start (CSV export is part of Pro) and with no ads. It is not the right choice if you need several tills syncing or built-in card processing.",
       },
       {
         q: "Do I need special hardware for a POS system?",
@@ -595,7 +595,7 @@ export const guidesA: Guide[] = [
       },
       {
         q: "Is ScanSell free for GST billing?",
-        a: "Yes. Every feature is free in the current version, with no subscription, no in-app purchase and no ads.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
     ],
     related: [

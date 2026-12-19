@@ -18,25 +18,30 @@ export const siteConfig = {
   url: siteUrl,
   locale: "en_US",
   /** Default <title> for the home page (≤ 60 characters). */
-  defaultTitle: "ScanSell POS – Free POS App & Cash Register for Android",
+  defaultTitle: "Free POS App for Android – Barcode Scanner & Register",
   /** Default meta description (≤ 155 characters). */
   defaultDescription:
-    "Free point of sale app for small businesses. Scan barcodes, print receipts, track inventory and see sales reports, all offline. No sign-up needed.",
+    "Free POS app for small shops: scan barcodes with your phone, print receipts, track stock and see daily sales. Works offline, no sign-up, no ads.",
   keywords: [
     "pos app",
     "point of sale app",
+    "free pos",
     "free pos app",
+    "free pos system",
+    "free pos software",
+    "free pos for small business",
+    "barcode scanner pos",
+    "barcode scanner app",
     "pos system for small business",
     "cash register app",
     "inventory management app",
-    "barcode scanner pos",
     "billing app",
     "offline pos",
     "android pos",
     "stock management app",
     "receipt printer app",
   ],
-  themeColor: "#0B1730",
+  themeColor: "#FFCC33",
   playStoreUrl: `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`,
   /** Optional: links shown in the footer when set. */
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "",
@@ -44,6 +49,18 @@ export const siteConfig = {
   deleteAccountUrl: process.env.NEXT_PUBLIC_DELETE_ACCOUNT_URL ?? "",
   /** Google Search Console HTML-tag verification code (content="..."). */
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  /**
+   * New-user offer shown in the banner at the top of every page. The offer
+   * itself (a new-customer discount on the yearly plan, plus a free trial)
+   * must exist in Google Play Console. Set `enabled: false` to hide the
+   * banner. The countdown restarts every local midnight.
+   */
+  offer: {
+    enabled: true,
+    percentOff: 70,
+    plan: "yearly",
+    headline: "New here? 70% off the yearly plan + a free trial",
+  },
   languages: ["English", "Deutsch", "Français", "हिन्दी", "తెలుగు", "ಕನ್ನಡ", "தமிழ்"],
 } as const;
 

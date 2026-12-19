@@ -22,7 +22,7 @@ export const solutionsB: LandingPage[] = [
     eyebrow: "EPOS till app",
     h1: "A free EPOS system and till app for small shops",
     intro:
-      "ScanSell turns an Android phone or tablet into an EPOS till: scan barcodes, take payment, print VAT receipts and keep your stock control up to date. No subscription, no contract and no internet needed at the counter.",
+      "ScanSell turns an Android phone or tablet into an EPOS till: scan barcodes, take payment, print VAT receipts and keep your stock control up to date. Free to start, no contract and no internet needed at the counter.",
     highlights: [
       {
         title: "VAT built in",
@@ -42,7 +42,7 @@ export const solutionsB: LandingPage[] = [
       },
       {
         title: "£0 a month",
-        text: "Every feature is free in the current release. No subscription, no in-app purchases and no adverts.",
+        text: "Selling, stock and receipts are free with no time limit and no adverts. An optional Pro plan adds reports, backups, imports and labels.",
       },
     ],
     sections: [
@@ -51,7 +51,7 @@ export const solutionsB: LandingPage[] = [
         body: [
           "An EPOS system (electronic point of sale) replaces the old cash register with software that records each sale, works out VAT and change, and updates your stock as you sell. For a small shop, café or market stall, the till app is the part you touch all day, so it has to be quick: scan, take payment, hand over a receipt, next customer.",
           "ScanSell is that till, running on the Android phone or tablet you already own. Each sale records the items, any discount, the VAT and the payment method, and stock levels fall as you sell. Card payments still go through your own card terminal: ScanSell records that the customer paid by card, but it does not take the payment itself.",
-          "With no monthly fee, you can try the EPOS app on a quiet afternoon at no cost.",
+          "The free plan has no time limit, so you can try the EPOS app on a quiet afternoon at no cost.",
         ],
       },
       {
@@ -96,7 +96,7 @@ export const solutionsB: LandingPage[] = [
     faqs: [
       {
         q: "Is ScanSell really a free EPOS system?",
-        a: "Yes. Every feature in the current release is free, with no subscription, no in-app purchases and no adverts.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no adverts. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
       {
         q: "Can the till app take card payments?",
@@ -242,7 +242,7 @@ export const solutionsB: LandingPage[] = [
       },
       {
         q: "Do I need to create an account?",
-        a: "No. You can use every feature without signing up. Google sign-in is optional.",
+        a: "No. You can use the app without signing up. Google sign-in is optional.",
       },
     ],
     related: [
@@ -423,7 +423,7 @@ export const solutionsB: LandingPage[] = [
       },
       {
         title: "Free on Google Play",
-        text: "No subscription, no in-app purchases and no ads.",
+        text: "Free to start with no ads; Pro is optional.",
       },
     ],
     sections: [
@@ -495,7 +495,7 @@ export const solutionsB: LandingPage[] = [
       },
       {
         q: "Is this POS app for Android really free?",
-        a: "Yes. Every feature in the current release is free, with no subscription, no in-app purchases and no ads.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
       {
         q: "Can I move my data to a new Android phone?",
@@ -581,7 +581,7 @@ export const solutionsB: LandingPage[] = [
         heading: "From shelf label to checkout in one app",
         body: [
           "Labels are only useful if the till reads them. In ScanSell the phone camera scans barcodes and QR codes, with continuous scanning for busy queues, and Bluetooth or USB barcode scanners work too. Scan a label and the product, price and tax are added to the sale, and stock goes down when the sale is complete.",
-          "Labels and shelf tags are included free, like every other ScanSell feature, with no subscription and no charge per label. That makes it practical to label everything in a small shop, then use stocktakes and low-stock alerts to keep the counts right.",
+          "Barcode labels and shelf tags are part of ScanSell Pro, with no charge per label. That makes it practical to label everything in a small shop, then use stocktakes and low-stock alerts to keep the counts right.",
         ],
       },
     ],
@@ -622,7 +622,7 @@ export const solutionsB: LandingPage[] = [
       },
       {
         q: "Is the barcode label maker free?",
-        a: "Yes. Labels and price tags are included with every other feature, with no subscription and no charge per label.",
+        a: "Yes, with ScanSell Pro. There is no charge per label.",
       },
     ],
     related: [

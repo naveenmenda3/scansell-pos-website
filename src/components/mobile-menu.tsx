@@ -6,7 +6,15 @@ import { Menu, X } from "lucide-react";
 
 type NavLink = { href: string; label: string };
 
-export function MobileMenu({ solutions, industries }: { solutions: NavLink[]; industries: NavLink[] }) {
+export function MobileMenu({
+  solutions,
+  industries,
+  countries,
+}: {
+  solutions: NavLink[];
+  industries: NavLink[];
+  countries: NavLink[];
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -21,7 +29,8 @@ export function MobileMenu({ solutions, industries }: { solutions: NavLink[]; in
   }, [open]);
 
   const close = () => setOpen(false);
-  const item = "block rounded-lg px-3 py-2.5 text-[0.95rem] text-slate-200 hover:bg-white/5";
+  const item = "block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-ink/85 hover:bg-hi";
+  const group = "tag mt-7 px-3 text-ink/50";
 
   return (
     <div className="lg:hidden">
@@ -31,7 +40,7 @@ export function MobileMenu({ solutions, industries }: { solutions: NavLink[]; in
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="grid size-10 place-items-center rounded-full border border-white/10 text-white transition hover:bg-white/10"
+        className="grid size-10 place-items-center rounded-xl border-2 border-ink bg-hi text-ink transition hover:bg-white"
       >
         {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
       </button>
@@ -39,23 +48,23 @@ export function MobileMenu({ solutions, industries }: { solutions: NavLink[]; in
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto border-t border-white/10 bg-navy-950 px-4 pb-10 pt-4"
+          className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto border-t-2 border-ink bg-white px-4 pb-12 pt-4"
         >
           <ul className="space-y-1">
             {[
+              { href: "/download", label: "Download free" },
               { href: "/features", label: "Features" },
-              { href: "/download", label: "Download" },
               { href: "/guides", label: "Guides" },
               { href: "/faq", label: "FAQ" },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={close} className={`${item} font-semibold`}>
+                <Link href={l.href} onClick={close} className={`${item} text-lg font-extrabold`}>
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-6 px-3 text-xs font-semibold uppercase tracking-widest text-scan">Solutions</p>
+          <p className={group}>Solutions</p>
           <ul className="mt-2 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
             {solutions.map((l) => (
               <li key={l.href}>
@@ -65,9 +74,19 @@ export function MobileMenu({ solutions, industries }: { solutions: NavLink[]; in
               </li>
             ))}
           </ul>
-          <p className="mt-6 px-3 text-xs font-semibold uppercase tracking-widest text-scan">Industries</p>
+          <p className={group}>Shop types</p>
           <ul className="mt-2 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
             {industries.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} onClick={close} className={item}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className={group}>Countries</p>
+          <ul className="mt-2 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+            {countries.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close} className={item}>
                   {l.label}

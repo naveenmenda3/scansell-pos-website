@@ -12,7 +12,19 @@ break Google Play's policy on misleading store links.
 - ScanSell POS is a free point of sale (POS) and cash register app for **Android**,
   on Google Play (package `com.scansellpos.app`). Store titles: "ScanSell POS: Cash
   Register" (US), "ScanSell EPOS: Till & Stock" (UK), "ScanSell POS: Billing & Stock" (India).
-- Every feature is free in this release: no subscription, no in-app purchase, **no ads**.
+- **Free to start, optional Pro.** Selling, scanning, stock, customers, receipts and
+  printing are free with no time limit and **no ads**. ScanSell Pro (monthly or
+  yearly subscription, or a one-time Lifetime purchase, bought in the app) adds:
+  full reports (any period, comparisons, exports), end-of-day closing and Z reports,
+  product import (CSV, Google Sheets), CSV/PDF data export, creating encrypted
+  backups, barcode labels and price tags, receipt logo/footer/payment QR, auto-print
+  and extra copies, A4/Letter invoice PDF, variants, bundles/recipes, price lists and
+  the restock list. Free limits: 100 products, 20 photos, 1 parked sale, 3 sale
+  templates, 5 open store-credit accounts.
+- **Restoring a backup is always free**, also after Pro ends. Never say backups or
+  imports are free.
+- Never say "every feature is free", "no subscription" or "no in-app purchase".
+  Never state Pro prices: they come from Google Play and differ by country.
 - **Offline first.** Selling, stock, receipts and reports work with no internet.
   Data is stored on the phone or tablet. Internet is only needed for the optional
   Google sign-in and for Google Sheets import.
@@ -137,3 +149,19 @@ break Google Play's policy on misleading store links.
 | `/guides/make-a-gst-invoice-on-your-phone` | Guide |
 | `/guides/inventory-management-for-small-shops` | Guide |
 | `/guides/print-receipts-from-android-bluetooth-printer` | Guide |
+
+## 5. New-user offer banner
+
+The strip at the top of every page (`src/components/offer-banner.tsx`, text and
+on/off switch in `siteConfig.offer`) advertises a new-user discount on the
+yearly plan plus a free trial.
+
+- Only keep `offer.enabled: true` while the matching **new-customer offer
+  exists in Google Play Console** (Monetize → Subscriptions → yearly plan →
+  offers). The app shows a trial or discount only as Google Play returns it.
+- The percentage may be stated; **never state an actual price** (rule in §1).
+- The countdown restarts every local midnight and says "resets in", not "ends
+  in": it is not a Google Play deadline. Do not reword it as a real expiry
+  unless the offer really ends then.
+- Keep the FAQ answer "How does the new-user offer work?" (`id: "offer"`) in
+  step with whatever the Play offer really is.

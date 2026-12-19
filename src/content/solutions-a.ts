@@ -17,7 +17,7 @@ export const solutionsA: LandingPage[] = [
     eyebrow: "Small business POS",
     h1: "A free POS system for small business, on the phone you already own",
     intro:
-      "ScanSell POS turns an Android phone or tablet into a complete point of sale system: barcode scanning, checkout, stock, receipts and reports. No monthly fee, no ads and no sign-up.",
+      "ScanSell POS turns an Android phone or tablet into a complete point of sale system: barcode scanning, checkout, stock, receipts and reports. Free to start, no ads and no sign-up.",
     highlights: [
       {
         title: "Checkout in seconds",
@@ -49,7 +49,7 @@ export const solutionsA: LandingPage[] = [
         heading: "What is a POS system, and does a small business need one?",
         body: [
           "A point of sale system is the place where a sale happens and gets recorded. At its simplest it replaces the cash register and the notebook: it adds up the items, works out the tax, records how the customer paid and prints a receipt. A good POS system for small business also keeps your stock count right and shows you, at the end of the day, what you sold and how much cash should be in the till.",
-          "Many small shops put this off because traditional point of sale systems mean a dedicated terminal, a monthly subscription and often a contract. ScanSell POS takes a different route: a small business POS that runs on an Android phone or tablet you already have, free to use, with every feature included and no paid tier to unlock.",
+          "Many small shops put this off because traditional point of sale systems mean a dedicated terminal, a monthly subscription and often a contract. ScanSell POS takes a different route: a small business POS that runs on an Android phone or tablet you already have, free to start, with an optional Pro plan when you need more.",
         ],
       },
       {
@@ -68,7 +68,7 @@ export const solutionsA: LandingPage[] = [
         ],
         bullets: [
           "Works offline: no internet needed to sell",
-          "Free: no subscription, no in-app purchase, no ads",
+          "Free to start with no ads; optional Pro plan",
           "In English, Deutsch, Français, हिन्दी, తెలుగు, ಕನ್ನಡ and தமிழ்",
           "Data on your device, with encrypted backup files you keep",
         ],
@@ -99,7 +99,7 @@ export const solutionsA: LandingPage[] = [
       },
       {
         q: "Is ScanSell POS really free for a small business?",
-        a: "Yes. Every feature in the current release is free. There is no subscription, no in-app purchase and no advertising.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
       {
         q: "Do I need special hardware?",
@@ -221,7 +221,7 @@ export const solutionsA: LandingPage[] = [
     faqs: [
       {
         q: "Is this inventory management app free?",
-        a: "Yes. Inventory, checkout, receipts and reports are all free in the current release, with no subscription and no ads.",
+        a: "Yes. Stock tracking, checkout and receipts are free with no time limit and no ads. Full reports, product imports and backups are part of the optional Pro plan.",
       },
       {
         q: "Can I import my existing product list?",
@@ -442,7 +442,7 @@ export const solutionsA: LandingPage[] = [
       {
         heading: "Free billing software for shop owners, with stock included",
         body: [
-          "ScanSell POS is free: no subscription, no in-app purchase and no ads. It runs on an Android phone or tablet, so there is no computer or billing machine to buy. Add a Bluetooth thermal printer if you want paper bills, or share bills as PDF.",
+          "ScanSell POS is free to start, with no ads; an optional Pro plan adds reports, backups and more. It runs on an Android phone or tablet, so there is no computer or billing machine to buy. Add a Bluetooth thermal printer if you want paper bills, or share bills as PDF.",
           "Billing and stock are connected. Each bill reduces stock, low-stock alerts tell you what to reorder, and you can sell loose items such as rice or sugar by the kg. At closing time, count the cash and save a numbered day-end report. Your data stays on your phone, so take an encrypted backup regularly and keep a copy on Google Drive.",
         ],
       },
@@ -468,7 +468,7 @@ export const solutionsA: LandingPage[] = [
     faqs: [
       {
         q: "Is ScanSell a free billing app?",
-        a: "Yes. Billing, GST, stock, customers and reports are all free in the current version, with no subscription and no ads.",
+        a: "Yes. Billing, GST, stock and customers are free with no time limit and no ads. Full reports, end-of-day closing and backups are part of the optional Pro plan.",
       },
       {
         q: "Does it calculate CGST, SGST and IGST?",
@@ -503,7 +503,7 @@ export const solutionsA: LandingPage[] = [
     slug: "cash-register-app",
     title: "Free Cash Register App for Small Business",
     description:
-      "Free cash register app for Android. Ring up sales, add sales tax, record cash or card, count cash at closing and print receipts. No subscription, no ads.",
+      "Free cash register app for Android. Ring up sales, add sales tax, record cash or card and print receipts. Free to start, no ads.",
     keywords: [
       "cash register app",
       "free cash register",
@@ -538,8 +538,8 @@ export const solutionsA: LandingPage[] = [
         text: "Print on a 58 mm or 80 mm Bluetooth receipt printer, or email a PDF receipt.",
       },
       {
-        title: "No monthly fee",
-        text: "No subscription, no in-app purchase and no ads.",
+        title: "Free to start",
+        text: "Sell with no time limit and no ads. Pro is optional.",
       },
     ],
     sections: [
@@ -561,7 +561,7 @@ export const solutionsA: LandingPage[] = [
       {
         heading: "Why a free cash register app beats a new register or a subscription",
         body: [
-          "A new electronic register costs money up front and does little beyond printing totals. Subscription POS systems add a monthly fee that a small seller may not need. ScanSell is a free cash register app: there is no subscription, no in-app purchase and no advertising, and it runs on a device you already own.",
+          "A new electronic register costs money up front and does little beyond printing totals. Subscription POS systems add a monthly fee that a small seller may not need. ScanSell's free plan covers everyday selling with no time limit and no advertising, Pro is optional, and it runs on a device you already own.",
           "It also works offline, which matters at farmers markets, fairs and food trucks where signal comes and goes. Your sales are stored on the device, so create encrypted backup files regularly and keep a copy somewhere safe. ScanSell runs on one device per business and does not sync between registers.",
         ],
       },
@@ -587,7 +587,7 @@ export const solutionsA: LandingPage[] = [
     faqs: [
       {
         q: "Is the cash register app really free?",
-        a: "Yes. All features in the current release are free, with no subscription, no in-app purchases and no ads.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
       {
         q: "Does it calculate sales tax?",

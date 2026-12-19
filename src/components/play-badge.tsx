@@ -21,7 +21,7 @@ export function PlayBadge({ placement, size = "md", className = "" }: Props) {
       href={playStoreLink(placement)}
       target="_blank"
       rel="noopener"
-      className={`inline-block rounded-[10px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(45,212,191,0.6)] ${className}`}
+      className={`inline-block rounded-[10px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(20,20,20,0.5)] ${className}`}
       aria-label="Get ScanSell POS on Google Play"
     >
       <Image

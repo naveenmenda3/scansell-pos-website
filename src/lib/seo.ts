@@ -24,7 +24,7 @@ const shareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "ScanSell POS: free point of sale app for Android. Scan, sell, track stock and see your reports. Works offline.",
+  alt: "ScanSell POS: free POS app for Android with a built-in barcode scanner. Scan, sell, print receipts and track stock offline.",
 };
 
 /** Per-page metadata with a canonical URL and matching Open Graph tags. */
@@ -115,14 +115,9 @@ export function softwareApplicationLd(featureList: string[]) {
     isAccessibleForFree: true,
     inLanguage: ["en", "de", "fr", "hi", "te", "kn", "ta"],
     image: absoluteUrl("/brand/icon-512.png"),
-    screenshot: [
-      "dashboard",
-      "checkout",
-      "scanning",
-      "inventory",
-      "reports",
-      "customers",
-    ].map((s) => absoluteUrl(`/screenshots/${s}.webp`)),
+    screenshot: ["home", "scan", "checkout-cash", "products", "reports", "customers", "receipt"].map((s) =>
+      absoluteUrl(`/screens/${s}.webp`),
+    ),
     featureList,
     offers: {
       "@type": "Offer",

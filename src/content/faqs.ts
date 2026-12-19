@@ -3,8 +3,13 @@ import type { FaqItem } from "./types";
 /** Questions shown on the home page (the first six) and on /faq (all). */
 export const generalFaqs: FaqItem[] = [
   {
+    id: "offer",
+    q: "How does the new-user offer work?",
+    a: "New ScanSell Pro subscribers can get a discount on the yearly plan and a free trial. Whether you qualify, the trial length and the exact price for your country are set and shown by Google Play before you confirm anything, and you can cancel in Google Play. The countdown on this site restarts every day; it is not a deadline set by Google Play.",
+  },
+  {
     q: "Is ScanSell POS really free?",
-    a: "Yes. Every feature in ScanSell POS is free to use: there is no subscription, no in-app purchase and no ads. Download it from Google Play and start selling.",
+    a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding. Download it from Google Play and start selling.",
   },
   {
     q: "Does ScanSell POS work without internet?",
@@ -36,11 +41,11 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     q: "Where is my data stored? Is it safe?",
-    a: "Your products, sales and customers are stored on your device, not on our servers. You can lock the app with a PIN or fingerprint and create encrypted backup files that you keep, for example on Google Drive, to restore on a new phone.",
+    a: "Your products, sales and customers are stored on your device, not on our servers. You can lock the app with a PIN or fingerprint and with Pro, create encrypted backup files that you keep, for example on Google Drive. Restoring a backup on a new phone is always free.",
   },
   {
     q: "Can I import my existing product list?",
-    a: "Yes. Import products from a CSV file (a sample file is included and you see a preview before anything is saved) or from a shared Google Sheet link.",
+    a: "Yes, with ScanSell Pro. Import products from a CSV file (a sample file is included and you see a preview before anything is saved) or from a shared Google Sheet link.",
   },
   {
     q: "Which languages and countries are supported?",

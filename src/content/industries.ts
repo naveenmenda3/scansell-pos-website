@@ -121,7 +121,7 @@ export const industries: LandingPage[] = [
       },
       {
         q: "How much does the app cost?",
-        a: "ScanSell is free on Google Play. The current release has no subscription, no in-app purchases and no ads.",
+        a: "ScanSell is free to download on Google Play. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
     ],
     related: [
@@ -152,7 +152,7 @@ export const industries: LandingPage[] = [
     eyebrow: "For retail stores",
     h1: "Retail POS for small shops, on your Android phone",
     intro:
-      "ScanSell is a free retail POS app that scans barcodes, keeps stock counts right and prints receipts, without a monthly fee or a back-office computer.",
+      "ScanSell is a free retail POS app that scans barcodes, keeps stock counts right and prints receipts, free to start and without a back-office computer.",
     highlights: [
       {
         title: "Scan with the camera or a scanner",
@@ -248,7 +248,7 @@ export const industries: LandingPage[] = [
       },
       {
         q: "Is ScanSell free for retail shops?",
-        a: "Yes. The current release is free, with no subscription, no in-app purchases and no ads.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
     ],
     related: [
@@ -738,7 +738,7 @@ export const industries: LandingPage[] = [
       },
       {
         q: "Is the kirana billing app free?",
-        a: "Yes. The current release is free, with no subscription, no in-app purchases and no ads.",
+        a: "Yes, to start. Selling, scanning, stock, customers, receipts and printing are free with no time limit and no ads. An optional ScanSell Pro plan, bought in the app as a monthly or yearly subscription or a one-time Lifetime purchase, adds full reports, end-of-day closing, product imports, exports, encrypted backups, barcode labels and receipt branding.",
       },
     ],
     related: [

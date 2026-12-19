@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { OfferBanner } from "@/components/offer-banner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
-import { siteConfig } from "@/config/site";
+import { playStoreLink, siteConfig } from "@/config/site";
 import { ldGraph, organizationLd, websiteLd } from "@/lib/seo";
 
 /** Every page is prerendered at build time; the build fails if one is not. */
@@ -14,6 +15,13 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jbmono",
+  display: "swap",
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -66,9 +74,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <JsonLd data={ldGraph(organizationLd(), websiteLd())} />
+        {siteConfig.offer.enabled ? (
+          <OfferBanner headline={siteConfig.offer.headline} href={playStoreLink("offer_banner")} />
+        ) : null}
         <SiteHeader />
         {/* overflow-x-clip (not hidden) keeps glows inside the viewport without breaking sticky sidebars. */}
         <main id="main" className="flex-1 overflow-x-clip">
